@@ -148,7 +148,6 @@ export async function rekapCetak(el, { query, ctx }) {
   const [y, m] = bulan.split('-').map(Number);
   const akhir = new Date(y, m, 0).getDate();
   const berjalan = d.hari_ini.slice(0, 7) === bulan;
-  const detail = d.detail.filter((r) => r.status !== 'nanti');
   const total = d.orang.reduce((t, o) => {
     for (const k of Object.keys(t)) t[k] += o.ringkasan[k];
     return t;
@@ -211,25 +210,6 @@ export async function rekapCetak(el, { query, ctx }) {
         <span><i class="kotak s-alpa"></i>Alpa (tidak scan &amp; tidak izin)</span>
         <span>– = tidak bertugas · · = sesi belum ditutup</span>
       </p>` : '<p>Tidak ada sesi Sekolah Minggu pada periode ini.</p>'}
-
-      ${detail.length ? `
-      <h2 class="judul-bagian">Daftar Absensi Lengkap</h2>
-      <table class="rincian detail">
-        <thead><tr><th>No</th><th>Tanggal</th><th>Slot</th><th>Nama</th><th>Kelas</th><th>Peran</th><th>Jam Absen</th><th>Status</th><th>Keterangan</th></tr></thead>
-        <tbody>
-          ${detail.map((r, i) => `<tr>
-            <td class="tengah">${i + 1}</td>
-            <td>${esc(fmtTanggal(r.tanggal, 'tanpa-hari'))}</td>
-            <td>${esc(r.slot_nama)}</td>
-            <td>${esc(r.nama)}</td>
-            <td>${esc(r.kelas)}</td>
-            <td>${peranLabel(r.peran)}</td>
-            <td class="tengah"><b>${r.jam ? fmtJam(r.jam) : '–'}</b></td>
-            <td class="tengah st-${r.status}">${LABEL[r.status] ?? r.status}</td>
-            <td>${esc(r.keterangan)}</td>
-          </tr>`).join('')}
-        </tbody>
-      </table>` : ''}
 
       <div class="kaki-rekap">
         <div class="kecil-cetak">Dicetak dari aplikasi SMB Dharmakirti pada ${esc(fmtTanggal(d.hari_ini))}.<br>
