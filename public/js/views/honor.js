@@ -207,7 +207,7 @@ export async function cetak(el, { query, ctx }) {
         <b>Dasar perhitungan</b>
         <table class="dasar"><tbody>
           <tr><td>Pembina</td><td>${rp(p.op_guru)} per sesi, transport ${rp(p.transport_guru)} per hari mengajar</td></tr>
-          <tr><td>Asisten</td><td>${rp(p.op_asisten)} per sesi (${rp(p.op_asisten_gantikan_guru)} bila menggantikan pembina); dibayar bila hadir minimal ${p.min_hadir_asisten} hari sebulan</td></tr>
+          <tr><td>Asisten</td><td>${rp(p.op_asisten)} per sesi (${rp(p.op_asisten_gantikan_guru)} bila menggantikan pembina); minimal hadir ${p.min_hadir_asisten} hari dalam 1 bulan</td></tr>
           <tr><td>Pengurus SMB</td><td>${rp(p.tunjangan_jabatan)} per bulan, transport ${rp(p.transport_jabatan)} per hari mengajar</td></tr>
         </tbody></table>
       </footer>
