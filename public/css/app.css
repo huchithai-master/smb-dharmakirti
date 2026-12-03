@@ -510,11 +510,14 @@ input.input[type="date"]:not(:focus):placeholder-shown::-webkit-datetime-edit { 
 .kecil-cetak { font-size: 8.5pt; color: #444; line-height: 1.4; }
 .surat, .surat * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-@page lanskap { size: A4 landscape; margin: 0; }
+/* Cetak: margin kertas diatur lewat @page supaya berlaku di setiap halaman A4 (bukan hanya halaman pertama). */
+@page lanskap { size: A4 landscape; margin: 10mm 12mm; }
 
 @media print {
-  @page { size: A4; margin: 0; }
+  @page { size: A4 portrait; margin: 16mm 18mm; }
+  .surat, .surat.lanskap { padding: 0; }
   .surat.lanskap { width: auto; min-height: 0; }
+  .ttd, .catatan, .kop, .surat table.meta { break-inside: avoid; }
   .rincian thead, .matriks thead { display: table-header-group; }
   body, #app.lebar { background: #fff; }
   .no-print { display: none !important; }
