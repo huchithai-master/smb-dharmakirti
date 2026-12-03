@@ -139,7 +139,7 @@ export async function cetak(el, { query, ctx }) {
             <td class="angka"><b>${rp(r.total)}</b></td></tr>`).join('')}
         </tbody>
         <tfoot><tr class="sub">
-          <td colspan="4" class="kanan"><b>Jumlah Pembina</b></td>
+          <td colspan="4" class="kanan"><b>Total</b></td>
           <td class="angka"><b>${rp(jml(pembina, 'operasional'))}</b></td><td class="angka"><b>${rp(jml(pembina, 'transport'))}</b></td>
           <td class="angka"><b>${rp(jml(pembina, 'tunjangan'))}</b></td><td class="angka"><b>${rp(jml(pembina, 'total'))}</b></td>
         </tr></tfoot>
@@ -154,7 +154,7 @@ export async function cetak(el, { query, ctx }) {
             <td class="angka">${uang(r.operasional)}</td><td class="angka"><b>${rp(r.total)}</b></td></tr>`).join('')}
         </tbody>
         <tfoot><tr class="sub">
-          <td colspan="3" class="kanan"><b>Jumlah Asisten</b></td>
+          <td colspan="3" class="kanan"><b>Total</b></td>
           <td class="angka"><b>${rp(jml(asisten, 'operasional'))}</b></td><td class="angka"><b>${rp(jml(asisten, 'total'))}</b></td>
         </tr></tfoot>
       </table>` : '';
