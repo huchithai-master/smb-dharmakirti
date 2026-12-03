@@ -519,6 +519,8 @@ input.input[type="date"]:not(:focus):placeholder-shown::-webkit-datetime-edit { 
   .surat.lanskap { width: auto; min-height: 0; }
   .ttd, .catatan, .kop, .surat table.meta { break-inside: avoid; }
   .rincian thead, .matriks thead { display: table-header-group; }
+  /* Baris Total hanya di akhir tabel, tidak diulang di tiap halaman. */
+  .rincian tfoot, .matriks tfoot { display: table-row-group; }
   body, #app.lebar { background: #fff; }
   .no-print { display: none !important; }
   .surat { width: auto; max-width: none; min-height: 0; margin: 0; box-shadow: none; }
