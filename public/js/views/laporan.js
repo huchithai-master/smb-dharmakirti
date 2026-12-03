@@ -31,7 +31,7 @@ export async function rekapMuridCetak(el, { query, ctx }) {
       <div class="kop-teks">
         <div class="kop-nama">${esc(kop.nama_sekolah)}</div>
         <div>${esc(kop.alamat)}</div>
-        <div>${esc(kop.kontak)}</div>
+        ${kop.kontak ? `<div>${esc(kop.kontak)}</div>` : ''}
       </div>
     </header>`;
 
@@ -160,7 +160,7 @@ export async function rekapCetak(el, { query, ctx }) {
       <div class="kop-teks">
         <div class="kop-nama">${esc(kop.nama_sekolah)}</div>
         <div>${esc(kop.alamat)}</div>
-        <div>${esc(kop.kontak)}</div>
+        ${kop.kontak ? `<div>${esc(kop.kontak)}</div>` : ''}
       </div>
     </header>`;
 
