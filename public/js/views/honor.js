@@ -204,11 +204,12 @@ export async function cetak(el, { query, ctx }) {
       </div>
 
       <footer class="catatan">
-        <b>Dasar perhitungan:</b> operasional pembina ${rp(p.op_guru)}/sesi dan transport ${rp(p.transport_guru)}/hari mengajar;
-        operasional asisten ${rp(p.op_asisten)}/sesi; asisten yang menggantikan pembina ${rp(p.op_asisten_gantikan_guru)}/sesi;
-        jabatan (Kepala, Wakil Kepala, Bendahara, Sekretaris) ${rp(p.tunjangan_jabatan)}/bulan dan ${rp(p.transport_jabatan)}/hari bila mengajar.
-        Honor asisten dibayarkan bila hadir minimal ${p.min_hadir_asisten} hari dalam sebulan; honor pembina dibayarkan berapa pun jumlah hadirnya.
-        Hanya kehadiran yang tercatat lewat scan QR (hadir/terlambat) yang dihitung.
+        <b>Dasar perhitungan</b>
+        <table class="dasar"><tbody>
+          <tr><td>Pembina</td><td>${rp(p.op_guru)} per sesi, transport ${rp(p.transport_guru)} per hari mengajar</td></tr>
+          <tr><td>Asisten</td><td>${rp(p.op_asisten)} per sesi (${rp(p.op_asisten_gantikan_guru)} bila menggantikan pembina); dibayar bila hadir minimal ${p.min_hadir_asisten} hari sebulan</td></tr>
+          <tr><td>Pengurus SMB</td><td>${rp(p.tunjangan_jabatan)} per bulan, transport ${rp(p.transport_jabatan)} per hari mengajar</td></tr>
+        </tbody></table>
       </footer>
     </article>`;
 

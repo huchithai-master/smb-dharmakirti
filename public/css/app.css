@@ -476,6 +476,8 @@ input.input[type="date"]:not(:focus):placeholder-shown::-webkit-datetime-edit { 
 .ttd { width: 62mm; margin: 20pt 0 0 auto; text-align: center; }
 .ttd-ruang { height: 64pt; }
 .ttd-nama { font-weight: 700; text-decoration: underline; }
+.catatan .dasar { border-collapse: collapse; margin-top: 3pt; font-size: 8.5pt; }
+.catatan .dasar td { padding: 1pt 14pt 1pt 0; vertical-align: top; }
 .catatan { margin-top: 24pt; padding-top: 6pt; border-top: 1px solid #999; font-size: 8.5pt; line-height: 1.4; color: #333; }
 
 /* Rekap absensi: A4 mendatar */
