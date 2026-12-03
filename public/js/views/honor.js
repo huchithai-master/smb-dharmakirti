@@ -133,7 +133,7 @@ export async function cetak(el, { query, ctx }) {
         <div class="kop-teks">
           <div class="kop-nama">${esc(p.nama_sekolah)}</div>
           <div>${esc(p.alamat)}</div>
-          <div>${esc(p.kontak)}</div>
+          ${p.kontak ? `<div>${esc(p.kontak)}</div>` : ''}
         </div>
       </header>
 
