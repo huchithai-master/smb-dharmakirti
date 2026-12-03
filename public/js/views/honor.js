@@ -111,7 +111,7 @@ export async function pengaturan(el, { ctx }) {
   });
 }
 
-export const LOGO_KOP = `<img class="kop-logo" src="/icons/logo-smb.png" alt="Logo Sekolah Minggu Buddhis Dharmakirti" width="73" height="84">`;
+export const LOGO_KOP = `<img class="kop-logo" src="/icons/logo-smb.png" alt="Logo Sekolah Minggu Buddha Dharmakirti" width="73" height="84">`;
 
 export async function cetak(el, { query, ctx }) {
   const bulan = /^\d{4}-\d{2}$/.test(query.bulan ?? '') ? query.bulan : ctx.waktu.tanggal.slice(0, 7);
@@ -175,7 +175,7 @@ export async function cetak(el, { query, ctx }) {
       <p><i>Sabbe Satta Bhavantu Sukhitatta.</i></p>
 
       <div class="ttd">
-        <div>Hormat kami,<br>Kepala ${esc(p.nama_sekolah.replace(/^Sekolah Minggu Buddhis/i, 'SMB'))}</div>
+        <div>Hormat kami,<br>Kepala ${esc(p.nama_sekolah.replace(/^Sekolah Minggu Budd(?:his|ha)/i, 'SMB'))}</div>
         <div class="ttd-ruang"></div>
         <div class="ttd-nama">${esc(kepala)}</div>
       </div>
