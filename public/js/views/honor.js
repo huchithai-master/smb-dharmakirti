@@ -51,7 +51,7 @@ export async function honor(el, { query, ctx }) {
             ${r.transport ? `<span>Transport ${rp(r.transport)}</span>` : ''}
             ${r.tunjangan ? `<span>Jabatan ${rp(r.tunjangan)}</span>` : ''}
           </div>
-          ${r.memenuhi === false ? `<div class="info info-oranye">${ikon.info()}<span>Baru hadir <b>${r.hari_mengajar} hari</b>, minimal ${d.min_hadir} hari. Honor ${rp(r.ditahan)} belum dibayarkan.</span></div>` : ''}
+          ${r.memenuhi === false ? `<div class="info info-oranye">${ikon.info()}<span>Baru hadir <b>${r.hari_mengajar} hari</b>, minimal ${d.min_hadir} hari untuk asisten. Honor ${rp(r.ditahan)} belum dibayarkan.</span></div>` : ''}
         </div>`).join('') || '<div class="kosong">Belum ada honor untuk periode ini.</div>'}
       <div class="info info-abu">${ikon.info()}<span>Dihitung otomatis dari absensi: hanya sesi Hadir/Terlambat yang dibayar. Izin dan alpa tidak dihitung.</span></div>
     </div>`;
@@ -64,7 +64,7 @@ const KOLOM_TARIF = [
   ['transport_guru', 'Transport pembina per hari mengajar'],
   ['op_asisten', 'Operasional asisten per sesi'],
   ['op_asisten_gantikan_guru', 'Operasional asisten yang menggantikan pembina, per sesi'],
-  ['min_hadir_pembina', 'Minimal hadir pembina per bulan agar honor dibayar (hari)'],
+  ['min_hadir_asisten', 'Minimal hadir asisten per bulan agar honor dibayar (hari)'],
   ['tunjangan_jabatan', 'Operasional tetap jabatan per bulan'],
   ['transport_jabatan', 'Transport jabatan per hari mengajar'],
 ];
@@ -86,7 +86,7 @@ export async function pengaturan(el, { ctx }) {
       <section class="kartu">
         <span class="label-kecil">Tarif honor (Rupiah)</span>
         ${KOLOM_TARIF.map(([k, l]) => `<div class="field"><label for="${k}">${l}</label>
-          <input class="input" type="number" inputmode="numeric" min="0" step="${k === 'min_hadir_pembina' ? 1 : 1000}" id="${k}" name="${k}" value="${p[k]}"></div>`).join('')}
+          <input class="input" type="number" inputmode="numeric" min="0" step="${k === 'min_hadir_asisten' ? 1 : 1000}" id="${k}" name="${k}" value="${p[k]}"></div>`).join('')}
         <div class="info info-abu">${ikon.info()}<span>Pembina yang mengajar 2 sesi di hari yang sama mendapat 2× operasional dan 1× transport. Pembina yang hadir kurang dari batas minimal dalam sebulan tidak mendapat honor bulan itu (jabatan dan asisten tidak terkena aturan ini). Jabatan (Kepala, Wakil, Bendahara, Sekretaris) mendapat operasional tetap bulanan, dan bila mengajar hanya transport sekali per hari.</span></div>
       </section>
       <section class="kartu">
@@ -184,7 +184,7 @@ export async function cetak(el, { query, ctx }) {
         <b>Dasar perhitungan:</b> operasional pembina ${rp(p.op_guru)}/sesi dan transport ${rp(p.transport_guru)}/hari mengajar;
         operasional asisten ${rp(p.op_asisten)}/sesi; asisten yang menggantikan pembina ${rp(p.op_asisten_gantikan_guru)}/sesi;
         jabatan (Kepala, Wakil Kepala, Bendahara, Sekretaris) ${rp(p.tunjangan_jabatan)}/bulan dan ${rp(p.transport_jabatan)}/hari bila mengajar.
-        Honor pembina dibayarkan bila hadir minimal ${p.min_hadir_pembina} hari dalam sebulan.
+        Honor asisten dibayarkan bila hadir minimal ${p.min_hadir_asisten} hari dalam sebulan; honor pembina dibayarkan berapa pun jumlah hadirnya.
         Hanya kehadiran yang tercatat lewat scan QR (hadir/terlambat) yang dihitung.
       </footer>
     </article>`;
