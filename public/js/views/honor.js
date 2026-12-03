@@ -140,7 +140,7 @@ export async function cetak(el, { query, ctx }) {
       <p class="kanan">${esc(p.kota)}, ${esc(fmtTanggal(surat.tanggal_surat).split(', ')[1])}</p>
       <table class="meta">
         <tr><td>Nomor</td><td>:</td><td>${esc(surat.nomor)}</td></tr>
-        <tr><td>Lampiran</td><td>:</td><td>–</td></tr>
+        <tr><td>Lampiran</td><td>:</td><td>Rekap Absensi</td></tr>
         <tr><td>Perihal</td><td>:</td><td><b>Permohonan Pencairan Dana Operasional Pengajar Bulan ${esc(fmtBulan(bulan))}</b></td></tr>
       </table>
 
