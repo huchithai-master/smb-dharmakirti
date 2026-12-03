@@ -170,7 +170,7 @@ export async function cetak(el, { query, ctx }) {
         </tr></tfoot>
       </table>
 
-      <p>Total dana yang diajukan sebesar <b>${rp(d.total.semua)}</b> (<i>${esc(d.terbilang)}</i>), dan mohon dapat diberikan secara <b>tunai</b>.</p>
+      <p>Total dana yang diajukan sebesar <b>${rp(d.total.semua)}</b> (<i>${esc(d.terbilang)}</i>).</p>
       <p>Demikian permohonan ini kami sampaikan. Atas perhatian dan dukungan Bapak/Ibu, kami mengucapkan terima kasih. Anumodana.</p>
       <p><i>Sabbe Satta Bhavantu Sukhitatta.</i></p>
 
