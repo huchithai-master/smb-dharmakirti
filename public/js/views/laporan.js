@@ -148,10 +148,43 @@ export async function rekapCetak(el, { query, ctx }) {
   const [y, m] = bulan.split('-').map(Number);
   const akhir = new Date(y, m, 0).getDate();
   const berjalan = d.hari_ini.slice(0, 7) === bulan;
-  const total = d.orang.reduce((t, o) => {
+  const pembina = d.orang.filter((o) => o.kelompok === 'pembina');
+  const asisten = d.orang.filter((o) => o.kelompok === 'asisten');
+  const lain = d.orang.filter((o) => o.kelompok === 'lain');
+  const jumlahKel = (rows) => rows.reduce((t, o) => {
     for (const k of Object.keys(t)) t[k] += o.ringkasan[k];
     return t;
   }, { hadir: 0, terlambat: 0, izin: 0, alpa: 0 });
+  const tabelKelompok = (judul, rows) => {
+    if (!rows.length) return '';
+    const jml = jumlahKel(rows);
+    return `
+      <h2 class="judul-bagian">${judul}</h2>
+      <table class="matriks">
+        <thead>
+          <tr>
+            <th rowspan="2" class="no">No</th><th rowspan="2" class="nama">Nama</th>
+            ${d.sesi.map((s) => `<th class="sesi">${Number(s.tanggal.slice(8))} ${bulanSingkat(s.tanggal)}</th>`).join('')}
+            <th rowspan="2">Hadir</th><th rowspan="2">Terl.</th><th rowspan="2">Izin</th><th rowspan="2">Alpa</th><th rowspan="2">%</th>
+          </tr>
+          <tr>${d.sesi.map((s) => `<th class="sesi slot">${esc(s.slot_nama)}</th>`).join('')}</tr>
+        </thead>
+        <tbody>
+          ${rows.map((o, i) => `<tr>
+            <td class="tengah">${i + 1}</td><td class="nama">${esc(o.nama)}</td>
+            ${d.sesi.map((s) => isiSel(o.sel[s.kunci])).join('')}
+            <td class="tengah">${o.ringkasan.hadir}</td><td class="tengah">${o.ringkasan.terlambat}</td>
+            <td class="tengah">${o.ringkasan.izin}</td><td class="tengah">${o.ringkasan.alpa}</td>
+            <td class="tengah"><b>${o.persen === null ? '–' : o.persen + '%'}</b></td>
+          </tr>`).join('')}
+        </tbody>
+        <tfoot><tr>
+          <td colspan="${d.sesi.length + 2}" class="kanan"><b>Jumlah ${judul.replace(/^[A-C]\. /, '')}</b></td>
+          <td class="tengah"><b>${jml.hadir}</b></td><td class="tengah"><b>${jml.terlambat}</b></td>
+          <td class="tengah"><b>${jml.izin}</b></td><td class="tengah"><b>${jml.alpa}</b></td><td></td>
+        </tr></tfoot>
+      </table>`;
+  };
 
   const kopHtml = `
     <header class="kop">
@@ -179,30 +212,9 @@ export async function rekapCetak(el, { query, ctx }) {
       <p class="sub-rekap">Periode 1–${akhir} ${esc(fmtBulan(bulan))}${berjalan ? ` · data sampai ${esc(fmtTanggal(d.hari_ini, 'tanpa-hari'))}` : ''}</p>
 
       ${d.sesi.length ? `
-      <table class="matriks">
-        <thead>
-          <tr>
-            <th rowspan="2" class="no">No</th><th rowspan="2" class="nama">Nama</th>
-            ${d.sesi.map((s) => `<th class="sesi">${Number(s.tanggal.slice(8))} ${bulanSingkat(s.tanggal)}</th>`).join('')}
-            <th rowspan="2">Hadir</th><th rowspan="2">Terl.</th><th rowspan="2">Izin</th><th rowspan="2">Alpa</th><th rowspan="2">%</th>
-          </tr>
-          <tr>${d.sesi.map((s) => `<th class="sesi slot">${esc(s.slot_nama)}</th>`).join('')}</tr>
-        </thead>
-        <tbody>
-          ${d.orang.map((o, i) => `<tr>
-            <td class="tengah">${i + 1}</td><td class="nama">${esc(o.nama)}</td>
-            ${d.sesi.map((s) => isiSel(o.sel[s.kunci])).join('')}
-            <td class="tengah">${o.ringkasan.hadir}</td><td class="tengah">${o.ringkasan.terlambat}</td>
-            <td class="tengah">${o.ringkasan.izin}</td><td class="tengah">${o.ringkasan.alpa}</td>
-            <td class="tengah"><b>${o.persen === null ? '–' : o.persen + '%'}</b></td>
-          </tr>`).join('')}
-        </tbody>
-        <tfoot><tr>
-          <td colspan="${d.sesi.length + 2}" class="kanan"><b>Jumlah</b></td>
-          <td class="tengah"><b>${total.hadir}</b></td><td class="tengah"><b>${total.terlambat}</b></td>
-          <td class="tengah"><b>${total.izin}</b></td><td class="tengah"><b>${total.alpa}</b></td><td></td>
-        </tr></tfoot>
-      </table>
+      ${tabelKelompok('A. Pembina', pembina)}
+      ${tabelKelompok(`${pembina.length ? 'B. ' : ''}Asisten`, asisten)}
+      ${tabelKelompok(`${pembina.length && asisten.length ? 'C. ' : ''}Pengurus dan petugas`, lain)}
       <p class="legenda">
         <span><i class="kotak s-hadir"></i>Jam = hadir (jam scan)</span>
         <span><i class="kotak s-terlambat"></i>T = terlambat</span>
