@@ -122,6 +122,43 @@ export async function cetak(el, { query, ctx }) {
   const akhir = new Date(y, m, 0).getDate();
   const kepala = d.kepala?.nama ?? '(nama Kepala SMB)';
 
+  const baris = d.baris.filter((r) => r.total > 0);
+  const jml = (rows, k) => rows.reduce((n, r) => n + r[k], 0);
+  const hadir = (r) => (r.hari_mengajar ? r.hari_mengajar : '–');
+  const uang = (n) => (n ? rp(n) : '–');
+  const pembina = baris.filter((r) => r.jabatan || r.level === 'guru');
+  const asisten = baris.filter((r) => !r.jabatan && r.level !== 'guru');
+  const tabelPembina = pembina.length ? `
+      <h4 class="judul-tabel">A. Pembina</h4>
+      <table class="rincian">
+        <thead><tr><th>No</th><th>Nama</th><th>Keterangan</th><th>Hadir (hari)</th><th>Operasional</th><th>Transport</th><th>Jabatan</th><th>Jumlah</th></tr></thead>
+        <tbody>
+          ${pembina.map((r, i) => `<tr>
+            <td class="tengah">${i + 1}</td><td>${esc(r.nama)}</td><td>${esc(r.keterangan)}</td><td class="tengah">${hadir(r)}</td>
+            <td class="angka">${uang(r.operasional)}</td><td class="angka">${uang(r.transport)}</td><td class="angka">${uang(r.tunjangan)}</td>
+            <td class="angka"><b>${rp(r.total)}</b></td></tr>`).join('')}
+        </tbody>
+        <tfoot><tr class="sub">
+          <td colspan="4" class="kanan"><b>Jumlah Pembina</b></td>
+          <td class="angka"><b>${rp(jml(pembina, 'operasional'))}</b></td><td class="angka"><b>${rp(jml(pembina, 'transport'))}</b></td>
+          <td class="angka"><b>${rp(jml(pembina, 'tunjangan'))}</b></td><td class="angka"><b>${rp(jml(pembina, 'total'))}</b></td>
+        </tr></tfoot>
+      </table>` : '';
+  const tabelAsisten = asisten.length ? `
+      <h4 class="judul-tabel">${pembina.length ? 'B. ' : ''}Asisten</h4>
+      <table class="rincian">
+        <thead><tr><th>No</th><th>Nama</th><th>Hadir (hari)</th><th>Operasional</th><th>Jumlah</th></tr></thead>
+        <tbody>
+          ${asisten.map((r, i) => `<tr>
+            <td class="tengah">${i + 1}</td><td>${esc(r.nama)}</td><td class="tengah">${hadir(r)}</td>
+            <td class="angka">${uang(r.operasional)}</td><td class="angka"><b>${rp(r.total)}</b></td></tr>`).join('')}
+        </tbody>
+        <tfoot><tr class="sub">
+          <td colspan="3" class="kanan"><b>Jumlah Asisten</b></td>
+          <td class="angka"><b>${rp(jml(asisten, 'operasional'))}</b></td><td class="angka"><b>${rp(jml(asisten, 'total'))}</b></td>
+        </tr></tfoot>
+      </table>` : '';
+
   el.innerHTML = `
     <div class="no-print alat-cetak">
       <a class="btn btn-netral btn-kecil" href="#/admin/honor?bulan=${bulan}" style="width:auto">${ikon.kembali(18)} Kembali</a>
@@ -150,25 +187,11 @@ export async function cetak(el, { query, ctx }) {
       <p>Dengan hormat,<br>Berdasarkan rekap absensi pengajar ${esc(p.nama_sekolah)} periode 1–${akhir} ${esc(fmtBulan(bulan))},
       bersama ini kami mengajukan permohonan pencairan dana operasional pengajar dengan rincian sebagai berikut:</p>
 
-      <table class="rincian">
-        <thead><tr>
-          <th>No</th><th>Nama</th><th>Keterangan</th><th>Hari / Sesi</th><th>Operasional</th><th>Transport</th><th>Jabatan</th><th>Jumlah</th>
-        </tr></thead>
-        <tbody>
-          ${d.baris.filter((r) => r.total > 0).map((r, i) => `<tr>
-            <td class="tengah">${i + 1}</td><td>${esc(r.nama)}</td><td>${esc(r.keterangan)}</td>
-            <td class="tengah">${r.hari_mengajar ? `${r.hari_mengajar} / ${r.sesi_guru + r.sesi_asisten + r.sesi_gantikan}` : '–'}</td>
-            <td class="angka">${r.operasional ? rp(r.operasional) : '–'}</td>
-            <td class="angka">${r.transport ? rp(r.transport) : '–'}</td>
-            <td class="angka">${r.tunjangan ? rp(r.tunjangan) : '–'}</td>
-            <td class="angka"><b>${rp(r.total)}</b></td></tr>`).join('')}
-        </tbody>
-        <tfoot><tr>
-          <td colspan="4" class="kanan"><b>Total</b></td>
-          <td class="angka"><b>${rp(d.total.operasional)}</b></td><td class="angka"><b>${rp(d.total.transport)}</b></td>
-          <td class="angka"><b>${rp(d.total.tunjangan)}</b></td><td class="angka"><b>${rp(d.total.semua)}</b></td>
-        </tr></tfoot>
-      </table>
+      ${tabelPembina}
+      ${tabelAsisten}
+      <table class="rincian total-akhir"><tbody><tr>
+        <td class="kanan"><b>Total Pembina + Asisten</b></td><td class="angka" style="width:34mm"><b>${rp(d.total.semua)}</b></td>
+      </tr></tbody></table>
 
       <p>Total dana yang diajukan sebesar <b>${rp(d.total.semua)}</b> (<i>${esc(d.terbilang)}</i>).</p>
       <p>Demikian permohonan ini kami sampaikan. Atas perhatian dan dukungan Bapak/Ibu, kami mengucapkan terima kasih. Anumodana.</p>

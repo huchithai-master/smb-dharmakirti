@@ -470,6 +470,9 @@ input.input[type="date"]:not(:focus):placeholder-shown::-webkit-datetime-edit { 
 .surat .rincian th { background: #e4e9f8; font-weight: 700; text-align: center; }
 .surat .rincian .angka { text-align: right; white-space: nowrap; }
 .surat .rincian .tengah { text-align: center; }
+.surat .rincian tfoot .sub td { background: #f3f5fb; }
+.surat .judul-tabel { margin: 10pt 0 2pt; font-size: 11pt; break-after: avoid; }
+.surat .total-akhir { margin-top: 0; }
 .ttd { width: 62mm; margin: 20pt 0 0 auto; text-align: center; }
 .ttd-ruang { height: 64pt; }
 .ttd-nama { font-weight: 700; text-decoration: underline; }
