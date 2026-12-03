@@ -151,13 +151,8 @@ export async function rekapCetak(el, { query, ctx }) {
   const pembina = d.orang.filter((o) => o.kelompok === 'pembina');
   const asisten = d.orang.filter((o) => o.kelompok === 'asisten');
   const lain = d.orang.filter((o) => o.kelompok === 'lain');
-  const jumlahKel = (rows) => rows.reduce((t, o) => {
-    for (const k of Object.keys(t)) t[k] += o.ringkasan[k];
-    return t;
-  }, { hadir: 0, terlambat: 0, izin: 0, alpa: 0 });
   const tabelKelompok = (judul, rows) => {
     if (!rows.length) return '';
-    const jml = jumlahKel(rows);
     return `
       <h2 class="judul-bagian">${judul}</h2>
       <table class="matriks">
@@ -178,11 +173,6 @@ export async function rekapCetak(el, { query, ctx }) {
             <td class="tengah"><b>${o.persen === null ? '–' : o.persen + '%'}</b></td>
           </tr>`).join('')}
         </tbody>
-        <tfoot><tr>
-          <td colspan="${d.sesi.length + 2}" class="kanan"><b>Jumlah ${judul.replace(/^[A-C]\. /, '')}</b></td>
-          <td class="tengah"><b>${jml.hadir}</b></td><td class="tengah"><b>${jml.terlambat}</b></td>
-          <td class="tengah"><b>${jml.izin}</b></td><td class="tengah"><b>${jml.alpa}</b></td><td></td>
-        </tr></tfoot>
       </table>`;
   };
 
