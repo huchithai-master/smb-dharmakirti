@@ -150,7 +150,6 @@ export async function rekapCetak(el, { query, ctx }) {
   const berjalan = d.hari_ini.slice(0, 7) === bulan;
   const pembina = d.orang.filter((o) => o.kelompok === 'pembina');
   const asisten = d.orang.filter((o) => o.kelompok === 'asisten');
-  const lain = d.orang.filter((o) => o.kelompok === 'lain');
   const tabelKelompok = (judul, rows) => {
     if (!rows.length) return '';
     return `
@@ -204,7 +203,6 @@ export async function rekapCetak(el, { query, ctx }) {
       ${d.sesi.length ? `
       ${tabelKelompok('A. Pembina', pembina)}
       ${tabelKelompok(`${pembina.length ? 'B. ' : ''}Asisten`, asisten)}
-      ${tabelKelompok(`${pembina.length && asisten.length ? 'C. ' : ''}Pengurus dan petugas`, lain)}
       <p class="legenda">
         <span><i class="kotak s-hadir"></i>Jam = hadir (jam scan)</span>
         <span><i class="kotak s-terlambat"></i>T = terlambat</span>
