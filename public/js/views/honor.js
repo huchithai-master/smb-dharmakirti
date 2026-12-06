@@ -199,7 +199,7 @@ export async function cetak(el, { query, ctx }) {
 
       <div class="ttd">
         <div>Hormat kami,<br>Kepala ${esc(p.nama_sekolah.replace(/^Sekolah Minggu Budd(?:his|ha)/i, 'SMB'))}</div>
-        <div class="ttd-ruang"></div>
+        <div class="ttd-ruang"><img src="/icons/ttd-kepala.png" alt="Tanda tangan Kepala SMB" width="104" height="75"></div>
         <div class="ttd-nama">${esc(kepala)}</div>
       </div>
 

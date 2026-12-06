@@ -124,7 +124,7 @@ export async function rekapMuridCetak(el, { query, ctx }) {
           Absensi siswa dan materi diisi oleh pembina kelas setelah ia sendiri tercatat hadir lewat scan QR.</div>
         <div class="ttd" style="margin:0">
           <div>${esc(kop.kota)}, ${esc(fmtTanggal(d.hari_ini).split(', ')[1])}<br>Kepala SMB</div>
-          <div class="ttd-ruang"></div>
+          <div class="ttd-ruang"><img src="/icons/ttd-kepala.png" alt="Tanda tangan Kepala SMB" width="104" height="75"></div>
           <div class="ttd-nama">${esc(d.kepala ?? '(nama Kepala SMB)')}</div>
         </div>
       </div>
@@ -218,7 +218,7 @@ export async function rekapCetak(el, { query, ctx }) {
           Kehadiran hanya tercatat lewat scan QR oleh pengajar sendiri; jam yang tercantum adalah jam scan.</div>
         <div class="ttd" style="margin:0">
           <div>${esc(kop.kota)}, ${esc(fmtTanggal(d.hari_ini).split(', ')[1])}<br>Kepala SMB</div>
-          <div class="ttd-ruang"></div>
+          <div class="ttd-ruang"><img src="/icons/ttd-kepala.png" alt="Tanda tangan Kepala SMB" width="104" height="75"></div>
           <div class="ttd-nama">${esc(d.kepala ?? '(nama Kepala SMB)')}</div>
         </div>
       </div>

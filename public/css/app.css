@@ -474,7 +474,8 @@ input.input[type="date"]:not(:focus):placeholder-shown::-webkit-datetime-edit { 
 .surat .judul-tabel { margin: 10pt 0 2pt; font-size: 11pt; break-after: avoid; }
 .surat .total-akhir { margin-top: 0; }
 .ttd { width: 62mm; margin: 20pt 0 0 auto; text-align: center; }
-.ttd-ruang { height: 64pt; }
+.ttd-ruang { height: 76pt; display: flex; align-items: center; justify-content: center; }
+.ttd-ruang img { height: 100%; width: auto; display: block; }
 .ttd-nama { font-weight: 700; text-decoration: underline; }
 .catatan .dasar { border-collapse: collapse; margin-top: 3pt; font-size: 8.5pt; }
 .catatan .dasar td { padding: 1pt 14pt 1pt 0; vertical-align: top; }
